@@ -20,33 +20,17 @@ void MainWindow::on_pushButton_clicked()
     double sprungMass = ui->sprungMassEdit->text().toDouble();
     double massPercFront = ui->massPercFrontEdit->text().toDouble();
 
-    double frontSpringRate = ui->frontSpringRateEdit->text().toDouble();
-    double frontDampingCoeff = ui->frontDampingCoeffEdit->text().toDouble();
-    double frontMotionRatio = ui->frontMotionRatioEdit->text().toDouble();
-    double frontTireRate = ui->frontTireRateEdit->text().toDouble();
-    double frontUnsprungMass = ui->frontUnsprungMassEdit->text().toDouble();
+    frontSuspension.springRate = springRateImperialToMetric(ui->frontSpringRateEdit->text().toDouble());
+    frontSuspension.dampingCoeff = ui->frontDampingCoeffEdit->text().toDouble();
+    frontSuspension.motionRatio = ui->frontMotionRatioEdit->text().toDouble();
+    frontSuspension.tireRate = ui->frontTireRateEdit->text().toDouble();
+    frontSuspension.unsprungMass = ui->frontUnsprungMassEdit->text().toDouble();
 
-    double rearSpringRate = ui->rearSpringRateEdit->text().toDouble();
-    double rearDampingCoeff = ui->rearDampingCoeffEdit->text().toDouble();
-    double rearMotionRatio = ui->rearMotionRatioEdit->text().toDouble();
-    double rearTireRate = ui->rearTireRateEdit->text().toDouble();
-    double rearUnsprungMass = ui->rearUnsprungMassEdit->text().toDouble();
-
-    Suspension frontSuspension(
-        springRateImperialToMetric(frontSpringRate),
-        frontDampingCoeff,
-        frontMotionRatio,
-        frontTireRate,
-        frontUnsprungMass
-    );
-
-    Suspension rearSuspension(
-        springRateImperialToMetric(rearSpringRate),
-        rearDampingCoeff,
-        rearMotionRatio,
-        rearTireRate,
-        rearUnsprungMass
-    );
+    rearSuspension.springRate = springRateImperialToMetric(ui->rearSpringRateEdit->text().toDouble());
+    rearSuspension.dampingCoeff = ui->rearDampingCoeffEdit->text().toDouble();
+    rearSuspension.motionRatio = ui->rearMotionRatioEdit->text().toDouble();
+    rearSuspension.tireRate = ui->rearTireRateEdit->text().toDouble();
+    rearSuspension.unsprungMass = ui->rearUnsprungMassEdit->text().toDouble();
 
     double frontSprungMass = massPercFront * sprungMass / 2;
     double rearSprungMass = (1 - massPercFront) * sprungMass / 2;

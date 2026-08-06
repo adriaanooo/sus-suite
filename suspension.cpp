@@ -1,16 +1,12 @@
 #include "suspension.h"
 #include <cmath>
 
-Suspension::Suspension(double springRate,
-                       double dampingCoeff,
-                       double motionRatio,
-                       double tireRate,
-                       double unsprungMass)
-    : springRate(springRate),
-    dampingCoeff(dampingCoeff),
-    motionRatio(motionRatio),
-    tireRate(tireRate),
-    unsprungMass(unsprungMass)
+Suspension::Suspension()
+    : springRate(0.0),
+    dampingCoeff(0.0),
+    motionRatio(0.0),
+    tireRate(0.0),
+    unsprungMass(0.0)
 {
 }
 
